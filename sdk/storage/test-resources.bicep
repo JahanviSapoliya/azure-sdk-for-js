@@ -179,6 +179,25 @@ resource datalakeAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   }
 }
 
+// Encryption scopes for datalake test scenarios
+resource datalakeEncryptionScope1 'Microsoft.Storage/storageAccounts/encryptionScopes@2023-05-01' = {
+  parent: datalakeAccount
+  name: 'testscope1'
+  properties: {
+    source: 'Microsoft.Storage'
+    state: 'Enabled'
+  }
+}
+
+resource datalakeEncryptionScope2 'Microsoft.Storage/storageAccounts/encryptionScopes@2023-05-01' = {
+  parent: datalakeAccount
+  name: 'testscope2'
+  properties: {
+    source: 'Microsoft.Storage'
+    state: 'Enabled'
+  }
+}
+
 resource datalakeAccountBlobService 'Microsoft.Storage/storageAccounts/blobServices@2023-05-01' = {
   parent: datalakeAccount
   name: 'default'
@@ -219,6 +238,10 @@ resource datalakeSoftDeleteAccountBlobService 'Microsoft.Storage/storageAccounts
   parent: datalakeSoftDeleteAccount
   name: 'default'
   properties: {
+    deleteRetentionPolicy: {
+      enabled: true
+      days: 7
+    }
     containerDeleteRetentionPolicy: {
       enabled: true
       days: 7
